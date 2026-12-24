@@ -18,11 +18,13 @@
 //          sell volume with >=8 distinct recent buyers), and a price that has
 //          either pulled back 3-30% from its recent peak after a real run, or is
 //          confirming near the peak on strong flow. No crowd, no trade.
-//  Ladder: add on strength (+8% with flow still positive) up to 5 times, or dip
-//          adds on a -12% pullback while the crowd is still growing. Total
-//          cost per coin is capped so one coin cannot sink the book. Frequent
-//          strength adds were the single biggest dev improvement (+0.067 ->
-//          +0.325 SOL): concentration into proven demand is the mechanism.
+//  Ladder: add on strength (pnl >= 0 with flow still positive) up to 12 times,
+//          or dip adds on a -12% pullback while the crowd is still growing.
+//          Total cost per coin is capped so one coin cannot sink the book.
+//          Frequent strength adds were the single biggest dev improvement
+//          (+0.067 -> +0.476 SOL): concentration into proven demand is the
+//          mechanism, and the 1%-of-reserve order cap means it has to be
+//          built across many batches.
 //  Exit:   staged harvest at +25% / +70% (earlier harvest beat letting winners
 //          run at every step tested), a trailing lock once a position has been
 //          up 18%+, a hard -12% stop, a flow-reversal exit, a door bank near
@@ -69,12 +71,12 @@ const CONFIRM_NEAR_PEAK = 0.985; // or confirming within 1.5% of peak on flow
 const BASE_STAKE_SOL = 0.75;
 const MAX_STAKE_SOL = 1.1;
 const MIN_STAKE_SOL = 0.12;
-const MAX_POSITION_COST_SOL = 3.0;
-const MAX_ADDS = 5;
-const ADD_COOLDOWN_SLOTS = 75;
-const STRENGTH_ADD_PNL = 0.08;
+const MAX_POSITION_COST_SOL = 5.0;
+const MAX_ADDS = 12;
+const ADD_COOLDOWN_SLOTS = 60;
+const STRENGTH_ADD_PNL = 0.0;
 const DIP_ADD_PNL = -0.12;
-const CASH_RESERVE_SOL = 1.2; // kept back for ladder adds
+const CASH_RESERVE_SOL = 0.4; // kept back for ladder adds
 
 // ---- exits -----------------------------------------------------------------
 const HARVEST1_PNL = 0.25;
